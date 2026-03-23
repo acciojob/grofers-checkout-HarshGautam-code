@@ -1,30 +1,38 @@
 
+
 const getSumBtn = document.createElement("button");
-getSumBtn.append("Get Total Price");
+getSumBtn.innerText = "Get Total Price";
 document.body.appendChild(getSumBtn);
 
 const getSum = () => {
 
-  // get all price elements
+  // Remove old total row if exists
+  const oldTotal = document.getElementById("total-row");
+  if (oldTotal) {
+    oldTotal.remove();
+  }
+
+  // Get all price elements
   const prices = document.querySelectorAll(".price");
 
   let total = 0;
 
-  // calculate sum
   prices.forEach(price => {
     total += Number(price.textContent);
   });
 
-  // create new row
+  // Create new row
   const table = document.querySelector("table");
   const tr = document.createElement("tr");
-  const td = document.createElement("td");
+  tr.id = "total-row";
 
+  const td = document.createElement("td");
   td.colSpan = 2;
-  td.textContent = total;
+  td.innerText = total;
 
   tr.appendChild(td);
   table.appendChild(tr);
 };
 
+// Event listener
 getSumBtn.addEventListener("click", getSum);
